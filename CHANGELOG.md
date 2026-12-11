@@ -3,6 +3,9 @@
 ## TODO
 - Clean the lints!
 
+## 2026-12-11
+- Add a test for PriceCurve `expandToDaily` method.
+
 ## 2026-11-06
 - Define ==, hashCode for FtrPath
 

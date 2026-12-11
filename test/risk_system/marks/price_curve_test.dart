@@ -299,6 +299,26 @@ void tests() {
       expect(out.values.first.$2, {Bucket.b5x16: 67.2, Bucket.b7x8: 40.2});
     });
 
+    test('interpolate a monthly interval to daily intervals', () {
+      var xs = {
+        Bucket.b2x16H: TimeSeries<num>.fromIterable([
+          IntervalTuple(Month.utc(2026, 12), 60),
+        ]),
+        Bucket.b7x8: TimeSeries<num>.fromIterable([
+          IntervalTuple(Month.utc(2026, 12), 41),
+        ]),
+        Bucket.b5x16: TimeSeries<num>.fromIterable([
+          IntervalTuple(Month.utc(2026, 12), 83),
+        ]),
+      };
+      var pc = PriceCurve.fromBuckets(xs);
+      var dPc = pc.expandToDaily(Month.utc(2026, 12));
+      expect(dPc.observationAt(Date.utc(2026, 12, 1)).value,
+          {Bucket.b7x8: 41, Bucket.b5x16: 83});
+      expect(dPc.observationAt(Date.utc(2026, 12, 5)).value,
+          {Bucket.b2x16H: 60, Bucket.b7x8: 41});
+    });
+
     test('add two forward curves element by element', () {
       var c1 = PriceCurve.fromIterable([
         IntervalTuple(Month.utc(2020, 1),

@@ -365,7 +365,11 @@ class PriceCurve extends TimeSeries<Map<Bucket, num>> with MarksCurve {
   }
 
   /// If there are monthly marks before and including [upTo] month, expand them
-  /// into to daily marks (same buckets.)
+  /// into to daily marks (same buckets.) 
+  /// 
+  /// Only the buckets that apply for that day will be included in the 
+  /// returned `PriceCurve`.
+  /// 
   /// See `toMonthly()` to go in the opposite direction.
   PriceCurve expandToDaily(Month upTo) {
     var (out, mCurve) = splitComponents();
