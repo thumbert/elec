@@ -18,5 +18,6 @@ export 'src/risk_system/trade.dart';
 export 'src/risk_system/transactions/energy_futures.dart';
 export 'src/risk_system/units/mwh.dart';
 export 'src/risk_system/marks/price_curve.dart';
+export 'src/risk_system/marks/price_curve_ext.dart';
 export 'src/risk_system/marks/marks_curve.dart';
 export 'src/risk_system/marks/volatility_surface.dart';

@@ -1,10 +1,11 @@
 # Changelog
 
 ## TODO
-- Clean the lints!
+- Clean the lints!e
 
 ## 2026-12-11
 - Add a test for PriceCurve `expandToDaily` method.
+- Add extension method to convert a `List<IntervalTuple<Map<Bucket,num>>>` to a PriceCurve.
 
 ## 2026-11-06
 - Define ==, hashCode for FtrPath
